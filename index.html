@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 SCADA Engineer Guide - Avanceon Doha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            margin: 1%;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #00d4ff;
+        }
+        
+        h1 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #00d4ff;
+        }
+        
+        .subtitle {
+            font-size: 11px;
+            opacity: 0.9;
+            color: #a8daff;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            background: #00d4ff;
+            color: #1e3c72;
+            font-weight: 600;
+            border-color: #00d4ff;
+        }
+        
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #00d4ff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-content {
+            font-size: 12px;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+        
+        .icon {
+            font-size: 16px;
+        }
+        
+        ul {
+            margin-left: 18px;
+            margin-top: 8px;
+        }
+        
+        li {
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+        
+        .highlight {
+            background: rgba(0, 212, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .note {
+            background: rgba(255, 193, 7, 0.2);
+            border-left: 3px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+        
+        .accordion {
+            margin-bottom: 8px;
+        }
+        
+        .accordion-header {
+            background: rgba(0, 212, 255, 0.2);
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 10px;
+        }
+        
+        .accordion-content.open {
+            max-height: 1000px;
+            padding: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.3);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            margin: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>2026 SCADA Engineer (AVEVA System Platform)</h1>
+        <div class="subtitle">Avanceon Middle East & South Asia - Doha</div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+        <button class="tab-btn" onclick="showTab('onboarding')">Onboarding</button>
+        <button class="tab-btn" onclick="showTab('tutorials')">Tutorials</button>
+        <button class="tab-btn" onclick="showTab('aveva')">AVEVA SP</button>
+        <button class="tab-btn" onclick="showTab('protocols')">Protocols</button>
+        <button class="tab-btn" onclick="showTab('troubleshoot')">Troubleshoot</button>
+        <button class="tab-btn" onclick="showTab('best-practices')">Best Practices</button>
+        <button class="tab-btn" onclick="showTab('resources')">Resources</button>
+    </div>
+
+    <div id="overview" class="content-section active">
+        <div class="card">
+            <div class="card-title"><span class="icon">🎯</span>Role Overview</div>
+            <div class="card-content">
+                As a SCADA Engineer at Avanceon, you're responsible for designing, implementing, and maintaining industrial automation systems using AVEVA System Platform (formerly Wonderware) across critical infrastructure projects in the Middle East region.
+                <div class="note">
+                    <strong>Key Focus Areas:</strong> Oil & Gas, Water Treatment, Power Generation, Manufacturing
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🔧</span>Core Responsibilities</div>
+            <div class="card-content">
+                <ul>
+                    <li>Design and configure AVEVA System Platform applications</li>
+                    <li>Develop HMI/SCADA interfaces for industrial processes</li>
+                    <li>Integrate PLCs, RTUs, and field devices</li>
+                    <li>Implement alarm management and historical data logging</li>
+                    <li>Conduct FAT/SAT testing and commissioning</li>
+                    <li>Provide technical support and training</li>
+                    <li>Documentation and compliance reporting</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">💼</span>Avanceon Doha Context</div>
+            <div class="card-content">
+                <span class="tag">Industrial Automation</span>
+                <span class="tag">System Integration</span>
+                <span class="tag">Qatar Market</span>
+                <p style="margin-top: 10px;">
+                    Avanceon is a leading system integrator in the region, working on large-scale infrastructure projects aligned with Qatar's National Vision 2030. Projects often involve multicultural teams and adherence to international standards.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="onboarding" class="content-section">
+        <div class="card">
+            <div class="card-title"><span class="icon">🚀</span>Welcome New SCADA Engineer!</div>
+            <div class="card-content">
+                This section will guide you through your first days at Avanceon. Follow these tutorials in order to get up and running quickly.
+                <div class="note">
+                    <strong>Timeline:</strong> Complete Day 1-3 setup, then proceed to hands-on tutorials
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">📅</span>Day 1: Essential Setup</div>
+            <div class="card-content">
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Step 1: HR & Administrative Setup <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Required Actions:</strong>
+                        <ul>
+                            <li>Complete HR onboarding forms and employment contract</li>
+                            <li>Obtain employee ID card and building access</li>
+                            <li>Set up email account and verify access</li>
+                            <li>Join company communication channels (Teams/Slack)</li>
+                            <li>Review employee handbook and policies</li>
+                            <li>Schedule IT orientation meeting</li>
+                        </ul>
+                        <div class="note">
+                            <strong>Contact:</strong> HR Department for any documentation issues
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Step 2: Workstation Setup <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Hardware Checklist:</strong>
+                        <ul>
+                            <li>Desktop/Laptop (minimum 16GB RAM, i7 processor)</li>
+                            <li>Dual monitors (recommended for development)</li>
+                            <li>Keyboard, mouse, headset</li>
+                            <li>USB to Serial adapter (for fieldwork)</li>
+                            <li>Network cables and adapters</li>
+                        </ul>
+                        <strong>Operating System:</strong>
+                        <ul>
+                            <li>Windows 10/11 Pro (64-bit)</li>
+                            <li>Latest Windows updates installed</li>
+                            <li>Administrative privileges (request if needed)</li>
+                            <li>Antivirus software configured</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Step 3: Network & Access Setup <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Network Configuration:</strong>
+                        <ul>
+                            <li>Connect to company Wi-Fi/LAN network</li>
+                            <li>Request VPN access credentials from IT</li>
+                            <li>Install and configure VPN client (Cisco AnyConnect/FortiClient)</li>
+                            <li>Test VPN connection to Avanceon network</li>
+                            <li>Verify access to shared drives and project folders</li>
+                        </ul>
+                        <strong>Account Setup:</strong>
+                        <ul>
+                            <li>Active Directory domain account</li>
+                            <li>SharePoint/OneDrive access</li>
+                            <li>Project management system login</li>
+                            <li>Timesheet system access</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Step 4: Essential Software Installation <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Core Applications (Day 1):</strong>
+                        <ul>
+                            <li><span class="highlight">Microsoft Office 365</span> - Word, Excel, Outlook, Teams</li>
+                            <li><span class="highlight">Adobe Acrobat Reader</span> - For PDF documentation</li>
+                            <li><span class="highlight">7-Zip/WinRAR</span> - File compression</li>
+                            <li><span class="highlight">Notepad++</span> - Text editor for scripts</li>
+                            <li><span class="highlight">Web browsers</span> - Chrome, Firefox (testing)</li>
+                            <li><span class="highlight">PuTTY</span> - Serial/SSH communication</li>
+                        </ul>
+                        <div class="note">
+                            <strong>Download Location:</strong> Check IT shared drive or software repository
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🛠️</span>Day 2: AVEVA System Platform Installation</div>
+            <div class="card-content">
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Prerequisites Check <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Before Installing:</strong>
+                        <ul>
+                            <li>Verify Windows is fully updated</li>
+                            <li>Disable antivirus temporarily (re-enable after)</li>
+                            <li>Ensure 50GB+ free disk space</li>
+                            <li>Close all unnecessary applications</li>
+                            <li>Have administrator credentials ready</li>
+                        </ul>
+                        <strong>System Requirements:</strong>
+                        <ul>
+                            <li>OS: Windows 10/11 Pro (64-bit)</li>
+                            <li>RAM: 16GB minimum (32GB recommended)</li>
+                            <li>CPU: Intel i7 or equivalent</li>
+                            <li>Disk: SSD recommended for performance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        AVEVA System Platform Installation <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Installation Steps:</strong>
+                        <ol style="margin-left: 20px;">
+                            <li>Obtain installation media from IT/supervisor (ISO or installer)</li>
+                            <li>Run <span class="highlight">Setup.exe</span> as Administrator</li>
+                            <li>Select <span class="highlight">Typical Installation</span> for development</li>
+                            <li>Install components:
+                                <ul>
+                                    <li>✓ Application Server</li>
+                                    <li>✓ IDE (Integrated Development Environment)</li>
+                                    <li>✓ InTouch OMI</li>
+                                    <li>✓ Historian Client</li>
+                                    <li>✓ System Management Console</li>
+                                </ul>
+                            </li>
+                            <li>Configure SQL Server (LocalDB or Express)</li>
+                            <li>Set Galaxy name: <span class="highlight">Training_[YourName]</span></li>
+                            <li>Complete installation (15-30 minutes)</li>
+                            <li>Restart computer when prompted</li>
+                        </ol>
+                        <div class="note">
+                            <strong>Version:</strong> Install the version specified by your project manager (typically latest LTS)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        License Configuration <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>License Setup:</strong>
+                        <ul>
+                            <li>Contact IT for license file or server information</li>
+                            <li>Open <span class="highlight">License Manager</span> from Start menu</li>
+                            <li>Option A: Install local license file (.lic)</li>
+                            <li>Option B: Point to network license server (IP:port)</li>
+                            <li>Verify all required features are licensed</li>
+                            <li>Restart Application Server service</li>
+                        </ul>
+                        <strong>Verify Installation:</strong>
+                        <ul>
+                            <li>Launch <span class="highlight">IDE</span> from Start menu</li>
+                            <li>Create new Galaxy or connect to existing</li>
+                            <li>Check System Management Console shows green status</li>
+                            <li>Launch InTouch OMI and verify operation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Additional Tools Installation <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Development Tools:</strong>
+                        <ul>
+                            <li><span class="highlight">SQL Server Management Studio</span> - Database management</li>
+                            <li><span class="highlight">Visual Studio Code</span> - Script development</li>
+                            <li><span class="highlight">Git for Windows</span> - Version control</li>
+                            <li><span class="highlight">Wireshark</span> - Network protocol analysis</li>
+                            <li><span class="highlight">Kepware (if required)</span> - OPC server</li>
+                        </ul>
+                        <strong>PLC/Device Simulators:</strong>
+                        <ul>
+                            <li>Modbus Slave/Master - For Modbus testing</li>
+                            <li>PLCSIM (Siemens) - S7 PLC simulation</li>
+                            <li>RSLinx/FactoryTalk (if needed) - Allen-Bradley</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🎓</span>Day 3: Training Environment & First Project</div>
+            <div class="card-content">
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Access Training Lab <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Lab Environment Setup:</strong>
+                        <ul>
+                            <li>Request access to Avanceon training Galaxy</li>
+                            <li>Configure remote connection to lab PLC/devices</li>
+                            <li>Download sample projects from shared repository</li>
+                            <li>Review lab network topology document</li>
+                            <li>Test connectivity to simulation devices</li>
+                        </ul>
+                        <strong>Credentials:</strong>
+                        <ul>
+                            <li>Training Galaxy: training.avanceon.local</li>
+                            <li>Obtain login credentials from supervisor</li>
+                            <li>Note IP addresses of training devices</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Your First Galaxy Creation <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Create Personal Development Galaxy:</strong>
+                        <ol style="margin-left: 20px;">
+                            <li>Open <span class="highlight">System Management Console</span></li>
+                            <li>Right-click <span class="highlight">Galaxy Repository</span> → New Galaxy</li>
+                            <li>Name: <span class="highlight">Dev_[YourInitials]_[Date]</span></li>
+                            <li>Configure SQL database (local instance recommended)</li>
+                            <li>Set authentication mode (Windows recommended)</li>
+                            <li>Complete Galaxy creation wizard</li>
+                            <li>Deploy Application Server node</li>
+                            <li>Verify Galaxy is operational (green status)</li>
+                        </ol>
+                        <div class="note">
+                            <strong>Best Practice:</strong> Use this Galaxy for learning and experimentation
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Documentation & Standards Access <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Essential Documentation:</strong>
+                        <ul>
+                            <li>Avanceon Engineering Standards (Naming, Graphics, Coding)</li>
+                            <li>Project templates and boilerplates</li>
+                            <li>Client-specific requirements documents</li>
+                            <li>AVEVA System Platform user manuals</li>
+                            <li>Industry standards (ISA-101, ISA-18.2, IEC 62443)</li>
+                        </ul>
+                        <strong>Locations:</strong>
+                        <ul>
+                            <li>SharePoint: Engineering/Standards</li>
+                            <li>Network drive: \\AvanceonDOH\Engineering</li>
+                            <li>AVEVA documentation portal</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Mentor Assignment & First Tasks <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Get Connected:</strong>
+                        <ul>
+                            <li>Meet with assigned mentor/buddy</li>
+                            <li>Schedule daily check-ins for first week</li>
+                            <li>Join project team introductions</li>
+                            <li>Attend team standup meetings</li>
+                        </ul>
+                        <strong>Initial Learning Tasks:</strong>
+                        <ul>
+                            <li>Complete AVEVA System Platform orientation tutorials</li>
+                            <li>Review existing project samples</li>
+                            <li>Shadow experienced engineer on current project</li>
+                            <li>Begin hands-on exercises (see tutorials below)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🔧</span>Development Environment Configuration</div>
+            <div class="card-content">
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        IDE Customization <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Recommended IDE Settings:</strong>
+                        <ul>
+                            <li>Enable auto-save (Tools → Options → General)</li>
+                            <li>Configure backup location for Galaxy dumps</li>
+                            <li>Set default script editor preferences</li>
+                            <li>Enable grid snapping for graphics (5-pixel grid)</li>
+                            <li>Configure color schemes for readability</li>
+                        </ul>
+                        <strong>Keyboard Shortcuts (Learn These):</strong>
+                        <ul>
+                            <li><span class="highlight">Ctrl+S</span> - Save</li>
+                            <li><span class="highlight">Ctrl+D</span> - Deploy objects</li>
+                            <li><span class="highlight">Ctrl+B</span> - Build solution</li>
+                            <li><span class="highlight">F5</span> - Check-in template</li>
+                            <li><span class="highlight">F6</span> - Check-out template</li>
+                            <li><span class="highlight">Ctrl+F</span> - Find in scripts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Version Control Setup <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Git Configuration:</strong>
+                        <ul>
+                            <li>Install Git for Windows</li>
+                            <li>Configure username: <code>git config --global user.name "Your Name"</code></li>
+                            <li>Configure email: <code>git config --global user.email "your.email@avanceon.ae"</code></li>
+                            <li>Clone company repositories (ask supervisor for URLs)</li>
+                            <li>Learn basic Git workflow (pull, commit, push)</li>
+                        </ul>
+                        <strong>Galaxy Backup Strategy:</strong>
+                        <ul>
+                            <li>Create daily Galaxy dumps (automated if possible)</li>
+                            <li>Store backups in network location</li>
+                            <li>Use naming: GalaxyName_YYYYMMDD_HHMM.cab</li>
+                            <li>Keep minimum 7 days of backups</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Remote Access Configuration <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>VPN Setup for Site Access:</strong>
+                        <ul>
+                            <li>Install client-specific VPN software</li>
+                            <li>Request client site VPN credentials</li>
+                            <li>Test connection to client networks</li>
+                            <li>Configure split tunneling (if required)</li>
+                            <li>Document all VPN profiles and credentials securely</li>
+                        </ul>
+                        <strong>Remote Desktop Setup:</strong>
+                        <ul>
+                            <li>Configure RDP to test environments</li>
+                            <li>Set up TeamViewer/AnyDesk for support</li>
+                            <li>Learn secure remote access protocols</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">✅</span>Week 1 Completion Checklist</div>
+            <div class="card-content">
+                <strong>By End of Week 1, You Should Have:</strong>
+                <ul>
+                    <li>✓ All software installed and licensed</li>
+                    <li>✓ Network and VPN access working</li>
+                    <li>✓ Created your first personal Galaxy</li>
+                    <li>✓ Connected to training lab environment</li>
+                    <li>✓ Met your team and mentor</li>
+                    <li>✓ Reviewed company standards documentation</li>
+                    <li>✓ Completed basic AVEVA tutorials</li>
+                    <li>✓ Received first learning assignment</li>
+                </ul>
+                <div class="note">
+                    <strong>Next Steps:</strong> Proceed to hands-on tutorials in AVEVA SP tab to build your first application!
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">📞</span>Who to Contact</div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>IT Issues:</strong> IT Helpdesk (software, network, hardware)</li>
+                    <li><strong>HR Questions:</strong> HR Department (paperwork, benefits)</li>
+                    <li><strong>Technical Guidance:</strong> Assigned Mentor/Senior Engineer</li>
+                    <li><strong>License Issues:</strong> License Administrator</li>
+                    <li><strong>Project Assignment:</strong> Engineering Manager</li>
+                    <li><strong>General Questions:</strong> Your direct supervisor</li>
+                </ul>
+                <div class="note">
+                    <strong>Remember:</strong> Don't hesitate to ask questions! Everyone was new once.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="aveva" class="content-section">
+        <div class="card">
+            <div class="card-title"><span class="icon">🎯</span>Role Overview</div>
+            <div class="card-content">
+                As a SCADA Engineer at Avanceon, you're responsible for designing, implementing, and maintaining industrial automation systems using AVEVA System Platform (formerly Wonderware) across critical infrastructure projects in the Middle East region.
+                <div class="note">
+                    <strong>Key Focus Areas:</strong> Oil & Gas, Water Treatment, Power Generation, Manufacturing
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🔧</span>Core Responsibilities</div>
+            <div class="card-content">
+                <ul>
+                    <li>Design and configure AVEVA System Platform applications</li>
+                    <li>Develop HMI/SCADA interfaces for industrial processes</li>
+                    <li>Integrate PLCs, RTUs, and field devices</li>
+                    <li>Implement alarm management and historical data logging</li>
+                    <li>Conduct FAT/SAT testing and commissioning</li>
+                    <li>Provide technical support and training</li>
+                    <li>Documentation and compliance reporting</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">💼</span>Avanceon Doha Context</div>
+            <div class="card-content">
+                <span class="tag">Industrial Automation</span>
+                <span class="tag">System Integration</span>
+                <span class="tag">Qatar Market</span>
+                <p style="margin-top: 10px;">
+                    Avanceon is a leading system integrator in the region, working on large-scale infrastructure projects aligned with Qatar's National Vision 2030. Projects often involve multicultural teams and adherence to international standards.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="aveva" class="content-section">
+        <div class="card">
+            <div class="card-title"><span class="icon">⚙️</span>AVEVA System Platform Architecture</div>
+            <div class="card-content">
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Application Server <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        Core runtime engine for application objects, scripts, and logic. Hosts application templates, symbols, and graphics.
+                        <ul>
+                            <li>Galaxy Repository management</li>
+                            <li>Template-based engineering</li>
+                            <li>Object-oriented design</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        InTouch OMI <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        Operations Management Interface for visualization and operator interaction.
+                        <ul>
+                            <li>Modern HTML5-based HMI</li>
+                            <li>Responsive design capabilities</li>
+                            <li>Situational awareness graphics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Historian <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        Time-series data storage and retrieval system.
+                        <ul>
+                            <li>Real-time trend data</li>
+                            <li>Historical reporting</li>
+                            <li>Data compression algorithms</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        System Management Console <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        Centralized configuration and monitoring tool.
+                        <ul>
+                            <li>License management</li>
+                            <li>Node configuration</li>
+                            <li>Security administration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">📊</span>Key Development Tools</div>
+            <div class="card-content">
+                <ul>
+                    <li><span class="highlight">IDE</span> - Integrated Development Environment for application engineering</li>
+                    <li><span class="highlight">ArchestrA Graphics</span> - Symbol and graphic development</li>
+                    <li><span class="highlight">InTouch WindowMaker</span> - Legacy HMI development</li>
+                    <li><span class="highlight">Historian Client</span> - Trend configuration and analysis</li>
+                    <li><span class="highlight">Alarm DB Logger</span> - Alarm management configuration</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🔐</span>Security Configuration</div>
+            <div class="card-content">
+                <ul>
+                    <li>Configure role-based access control (RBAC)</li>
+                    <li>Implement network segmentation (DMZ, control zones)</li>
+                    <li>Enable audit logging for compliance</li>
+                    <li>Configure secure communications (HTTPS, certificates)</li>
+                    <li>Regular security patch management</li>
+                </ul>
+                <div class="note">
+                    <strong>Critical:</strong> Follow IEC 62443 cybersecurity standards for industrial control systems
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="protocols" class="content-section">
+        <div class="card">
+            <div class="card-title"><span class="icon">🔌</span>Supported Communication Protocols</div>
+            <div class="card-content">
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Modbus TCP/RTU <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        Industry-standard protocol for PLC communication.
+                        <ul>
+                            <li>Configure DAServer for Modbus devices</li>
+                            <li>Define register mapping (holding, input, coils)</li>
+                            <li>Optimize polling rates and timeouts</li>
+                            <li>Common in legacy systems and simple devices</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        OPC UA/DA <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        Modern industrial interoperability standard.
+                        <ul>
+                            <li>Configure OPC client connections</li>
+                            <li>Browse and subscribe to OPC tags</li>
+                            <li>Handle connection redundancy</li>
+                            <li>Preferred for new implementations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Allen-Bradley (EIP) <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        Ethernet/IP protocol for Rockwell PLCs.
+                        <ul>
+                            <li>Native ControlLogix/CompactLogix support</li>
+                            <li>Tag-based data access</li>
+                            <li>Optimized for AB ecosystem</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Siemens (S7) <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        Communication with Siemens S7 PLCs.
+                        <ul>
+                            <li>S7-300, S7-400, S7-1200, S7-1500 support</li>
+                            <li>DB block configuration</li>
+                            <li>Optimized block reads</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        DNP3 <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        Common in utilities and SCADA systems.
+                        <ul>
+                            <li>Point configuration and mapping</li>
+                            <li>Event buffering and time synchronization</li>
+                            <li>Used in water, power distribution</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🌐</span>Protocol Best Practices</div>
+            <div class="card-content">
+                <ul>
+                    <li>Always implement connection monitoring and auto-reconnect</li>
+                    <li>Use appropriate polling rates (avoid overwhelming devices)</li>
+                    <li>Configure deadbands for analog values to reduce traffic</li>
+                    <li>Implement data quality checking in applications</li>
+                    <li>Document all device addresses and configurations</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="troubleshoot" class="content-section">
+        <div class="card">
+            <div class="card-title"><span class="icon">🔍</span>Common Issues & Solutions</div>
+            <div class="card-content">
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Communication Failures <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Symptoms:</strong> Bad quality tags, timeout errors
+                        <ul>
+                            <li>Check network connectivity (ping devices)</li>
+                            <li>Verify IP addresses and subnet masks</li>
+                            <li>Review firewall rules and port access</li>
+                            <li>Check DAServer logs for error messages</li>
+                            <li>Validate protocol settings (baud rate, parity for serial)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Performance Issues <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Symptoms:</strong> Slow HMI response, high CPU usage
+                        <ul>
+                            <li>Optimize graphics (reduce complex animations)</li>
+                            <li>Review script execution frequency</li>
+                            <li>Check Historian disk I/O performance</li>
+                            <li>Monitor network bandwidth utilization</li>
+                            <li>Reduce polling rates on non-critical tags</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Licensing Problems <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Symptoms:</strong> Application won't start, limited functionality
+                        <ul>
+                            <li>Verify license server is running</li>
+                            <li>Check license file validity and expiration</li>
+                            <li>Confirm correct license allocation</li>
+                            <li>Review System Management Console logs</li>
+                            <li>Contact AVEVA support for license issues</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Alarm Flooding <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Symptoms:</strong> Excessive alarms, operator overwhelmed
+                        <ul>
+                            <li>Implement alarm shelving and suppression logic</li>
+                            <li>Review alarm priorities and rationalization</li>
+                            <li>Configure deadbands on analog alarms</li>
+                            <li>Use alarm groups and filtering</li>
+                            <li>Follow ISA-18.2 alarm management standards</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🛠️</span>Diagnostic Tools</div>
+            <div class="card-content">
+                <ul>
+                    <li><span class="highlight">LogViewer</span> - System and application log analysis</li>
+                    <li><span class="highlight">System Management Console</span> - Real-time node monitoring</li>
+                    <li><span class="highlight">Wireshark</span> - Network protocol analysis</li>
+                    <li><span class="highlight">Performance Monitor</span> - Windows system diagnostics</li>
+                    <li><span class="highlight">AVEVA Tech Support</span> - Case submission portal</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="best-practices" class="content-section">
+        <div class="card">
+            <div class="card-title"><span class="icon">✅</span>Engineering Standards</div>
+            <div class="card-content">
+                <ul>
+                    <li>Use template-based development for consistency</li>
+                    <li>Follow naming conventions (e.g., Area_Equipment_Parameter)</li>
+                    <li>Implement version control for Galaxy backups</li>
+                    <li>Create comprehensive test plans (FAT/SAT)</li>
+                    <li>Maintain detailed as-built documentation</li>
+                    <li>Use derivation hierarchies for scalability</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🎨</span>HMI Design Guidelines</div>
+            <div class="card-content">
+                <ul>
+                    <li>Follow ISA-101 HMI design principles</li>
+                    <li>Use consistent color schemes (process values vs. alarms)</li>
+                    <li>Implement situational awareness graphics</li>
+                    <li>Limit information density (7±2 rule)</li>
+                    <li>Provide clear navigation and screen hierarchy</li>
+                    <li>Design for operator efficiency and error reduction</li>
+                </ul>
+                <div class="note">
+                    <strong>Tip:</strong> High-performance HMI = simplified graphics + clear information hierarchy
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🔄</span>System Redundancy</div>
+            <div class="card-content">
+                <ul>
+                    <li>Configure Application Server redundancy pairs</li>
+                    <li>Implement Historian replication</li>
+                    <li>Use redundant network paths</li>
+                    <li>Configure automatic failover with health monitoring</li>
+                    <li>Test failover scenarios regularly</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">📝</span>Documentation Requirements</div>
+            <div class="card-content">
+                <ul>
+                    <li>System architecture diagrams</li>
+                    <li>Network topology and IP addressing</li>
+                    <li>Tag database with descriptions</li>
+                    <li>Alarm philosophy document</li>
+                    <li>O&M manuals and training materials</li>
+                    <li>Disaster recovery procedures</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🌍</span>Regional Considerations (Qatar/MEA)</div>
+            <div class="card-content">
+                <ul>
+                    <li>Extreme temperature considerations for hardware</li>
+                    <li>Dust and sand ingress protection (IP ratings)</li>
+                    <li>Language support (Arabic/English bilingual HMIs)</li>
+                    <li>Compliance with local regulations (Kahramaa, QP standards)</li>
+                    <li>Cultural awareness in project execution</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="resources" class="content-section">
+        <div class="card">
+            <div class="card-title"><span class="icon">📚</span>Learning Resources</div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>AVEVA Documentation:</strong> Online help system and user guides</li>
+                    <li><strong>AVEVA Learning:</strong> Official certification programs</li>
+                    <li><strong>YouTube Channels:</strong> AVEVA official, industrial automation tutorials</li>
+                    <li><strong>Forums:</strong> AVEVA Community Forum, Reddit r/SCADA</li>
+                    <li><strong>Industry Standards:</strong> ISA-95, ISA-101, IEC 62443</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🎓</span>Recommended Certifications</div>
+            <div class="card-content">
+                <ul>
+                    <li>AVEVA System Platform Professional Certification</li>
+                    <li>AVEVA InTouch HMI Specialist</li>
+                    <li>ISA Certified Automation Professional (CAP)</li>
+                    <li>Cisco CCNA (for networking fundamentals)</li>
+                    <li>OT Cybersecurity certifications (GICSP)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🔗</span>Quick Links</div>
+            <div class="card-content">
+                <ul>
+                    <li>AVEVA Support Portal: support.aveva.com</li>
+                    <li>Avanceon Corporate: avanceon.ae</li>
+                    <li>ISA Standards: isa.org</li>
+                    <li>IEC Standards: iec.ch</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">📞</span>Emergency Contacts</div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>AVEVA 24/7 Support:</strong> Check support portal for region</li>
+                    <li><strong>Internal Escalation:</strong> Contact project manager/technical lead</li>
+                    <li><strong>Local IT Support:</strong> Avanceon Doha office</li>
+                </ul>
+                <div class="note">
+                    <strong>Remember:</strong> Document all issues and resolutions for knowledge base
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 SCADA Engineer Quick Reference Guide<br>
+        For Avanceon Middle East & South Asia Personnel<br>
+        Version 1.0 - Last Updated: January 2026
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function toggleAccordion(element) {
+            const content = element.nextElementSibling;
+            const arrow = element.querySelector('span:last-child');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                arrow.textContent = '▼';
+            } else {
+                content.classList.add('open');
+                arrow.textContent = '▲';
+            }
+        }
+    </script>
+</body>
+</html>
